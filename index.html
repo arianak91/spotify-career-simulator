@@ -5,314 +5,233 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#121212">
 <title>Music Career Simulator</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#121212;
---panel:#181818;
---panel2:#242424;
---green:#1ed760;
---white:#fff;
---gray:#b3b3b3;
-}
-body{
-background:var(--bg);
-color:white;
-font-family:Arial,sans-serif;
-padding-bottom:100px;
-}
-header{
-height:64px;
-background:#101010;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 20px;
-position:sticky;
-top:0;
-z-index:10;
-}
-.logo{
-font-size:21px;
-font-weight:900;
-color:var(--green);
-}
-.profile{
-background:#282828;
-padding:9px 14px;
-border-radius:25px;
-font-size:12px;
-}
-.layout{
-display:flex;
-min-height:calc(100vh - 64px);
-}
-aside{
-width:225px;
-background:#000;
-padding:24px 14px;
-flex-shrink:0;
-}
-.menu-title{
-font-size:11px;
-color:var(--gray);
-margin:20px 10px 10px;
-text-transform:uppercase;
-}
-.nav{
-padding:13px 12px;
-border-radius:7px;
-color:var(--gray);
-cursor:pointer;
-font-weight:bold;
-font-size:14px;
-margin-bottom:4px;
-}
-.nav.active,.nav:hover{
-background:#242424;
-color:white;
-}
-main{
-flex:1;
-padding:28px;
-min-width:0;
-}
-h1{font-size:30px;margin-bottom:10px}
-h2{font-size:21px;margin:30px 0 17px}
-.subtitle{color:var(--gray);font-size:13px}
-.welcome{
-background:linear-gradient(110deg,#164b32,#18251c);
-padding:25px;
-border-radius:12px;
-margin:20px 0;
-}
-.welcome h2{margin:0 0 10px;font-size:25px}
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin:20px 0;
-}
-.stat{
-background:#242424;
-padding:18px;
-border-radius:9px;
-}
-.stat strong{
-font-size:23px;
-color:var(--green);
-display:block;
-margin-bottom:7px;
-}
+:root{--bg:#121212;--panel:#181818;--panel2:#242424;--green:#1ed760;--white:#fff;--gray:#b3b3b3}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:100px}
+header{height:64px;background:#101010;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:10}
+.logo{font-size:20px;font-weight:900;color:var(--green)}
+.profile{background:#282828;padding:9px 14px;border-radius:25px;font-size:12px}
+.layout{display:flex;min-height:calc(100vh - 64px)}
+aside{width:225px;background:#000;padding:24px 14px;flex-shrink:0}
+.menu-title{font-size:11px;color:var(--gray);margin:20px 10px 10px;text-transform:uppercase}
+.nav{padding:13px 12px;border-radius:7px;color:var(--gray);cursor:pointer;font-weight:bold;font-size:14px;margin-bottom:4px}
+.nav.active,.nav:hover{background:#242424;color:white}
+main{flex:1;padding:28px;min-width:0}
+h1{font-size:30px;margin-bottom:10px}h2{font-size:21px;margin:28px 0 15px}
+.subtitle{color:var(--gray);font-size:13px;line-height:1.5}
+.welcome{background:linear-gradient(110deg,#164b32,#18251c);padding:24px;border-radius:12px;margin:20px 0}
+.welcome h2{margin:0 0 10px;font-size:25px}.welcome p{color:#e5eee7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{background:#242424;padding:18px;border-radius:9px;min-width:0}
+.stat strong{font-size:23px;color:var(--green);display:block;margin-bottom:7px;overflow-wrap:anywhere}
 .stat span{font-size:12px;color:var(--gray)}
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
-gap:16px;
-}
-.card{
-background:#181818;
-padding:13px;
-border-radius:9px;
-cursor:pointer;
-transition:.2s;
-}
-.card:hover{background:#282828}
-.cover{
-aspect-ratio:1;
-background:linear-gradient(135deg,#183c2b,#263c32);
-border-radius:7px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:42px;
-margin-bottom:12px;
-}
-.card strong{font-size:14px;display:block;margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.card{background:#181818;padding:13px;border-radius:9px;cursor:pointer;transition:.2s;min-width:0}
+.card:hover{background:#282828;transform:translateY(-2px)}
+.cover{aspect-ratio:1;background:linear-gradient(135deg,#183c2b,#263c32);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:12px;overflow:hidden}
+.card strong{font-size:14px;display:block;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card span{font-size:12px;color:var(--gray)}
-.green-btn{
-background:var(--green);
-color:black;
-border:0;
-padding:12px 20px;
-border-radius:25px;
-font-weight:bold;
-cursor:pointer;
-}
-.player{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-height:76px;
-background:#181818;
-border-top:1px solid #333;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:12px 20px;
-z-index:20;
-}
-.player-title{font-size:13px;font-weight:bold}
-.player-sub{font-size:11px;color:var(--gray);margin-top:5px}
-.play{
-width:38px;height:38px;
-border-radius:50%;
-background:white;
-color:black;
-border:0;
-font-size:18px;
-}
+.green-btn,.dark-btn{border:0;padding:12px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
+.green-btn{background:var(--green);color:black}.dark-btn{background:#333;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+input,select{background:#242424;color:white;border:1px solid #444;border-radius:8px;padding:12px;font-size:14px;min-width:0}
+input{flex:1;min-width:180px}
+select{max-width:100%}
+.artist-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px}
+.level{font-size:10px;background:#303030;padding:5px 8px;border-radius:20px;color:#ddd}
+.level.star{background:#3c3214;color:#ffe08a}
+.level.emerging{background:#173b29;color:#8dffb4}
+.small{font-size:11px;color:var(--gray)}
+.panel{background:#1c1c1c;border-radius:12px;padding:18px;margin:16px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progress{height:7px;background:#393939;border-radius:10px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--green);width:20%}
+.release-row,.rank-row{display:flex;align-items:center;gap:12px;background:#1c1c1c;padding:12px;border-radius:9px;margin:8px 0}
+.release-icon{width:46px;height:46px;border-radius:7px;background:#2b4938;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.release-row div:nth-child(2),.rank-row div:nth-child(2){min-width:0;flex:1}
+.release-row strong,.rank-row strong{display:block;font-size:13px}
+.release-row span,.rank-row span{font-size:11px;color:var(--gray)}
+.rank-number{font-weight:bold;color:var(--green);width:24px;text-align:center}
+.player{position:fixed;bottom:0;left:0;right:0;height:76px;background:#181818;border-top:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;z-index:20}
+.player-title{font-size:13px;font-weight:bold}.player-sub{font-size:11px;color:var(--gray);margin-top:5px}
+.play{width:38px;height:38px;border-radius:50%;background:white;color:black;border:0;font-size:18px}
+.mobile-nav{display:none}
+.notice{color:#a8e8bd;font-size:12px;line-height:1.5;margin-top:10px}
+.empty{padding:22px;background:#1c1c1c;border-radius:10px;color:var(--gray);font-size:13px}
 .hidden{display:none!important}
 @media(max-width:700px){
-aside{display:none}
-main{padding:20px 15px}
-h1{font-size:25px}
-.stats{grid-template-columns:repeat(3,1fr);gap:7px}
-.stat{padding:12px 8px}
-.stat strong{font-size:18px}
-.stat span{font-size:10px}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.welcome{padding:20px}
-.player{padding:10px 14px}
+ aside{display:none}main{padding:20px 14px 95px}h1{font-size:25px}
+ .stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:12px 8px}.stat strong{font-size:17px}.stat span{font-size:10px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px}
+ .welcome{padding:19px}.player{bottom:58px;padding:10px 14px;height:68px}
+ .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:58px;background:#080808;border-top:1px solid #292929;z-index:25;justify-content:space-around;align-items:center}
+ .mobile-nav button{background:none;border:0;color:#aaa;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+ .mobile-nav button.active{color:white}.mobile-nav b{font-size:18px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">♫ MUSIC CAREER</div>
-<div class="profile">👤 Mi carrera</div>
-</header>
-
+<header><div class="logo">♫ MUSIC CAREER</div><div class="profile" id="profileBadge">👤 Mi carrera</div></header>
 <div class="layout">
-
 <aside>
-<div class="menu-title">Tu biblioteca</div>
-<div class="nav active" onclick="showPage('home',this)">⌂ Inicio</div>
-<div class="nav" onclick="showPage('artists',this)">♬ Artistas</div>
-<div class="nav" onclick="showPage('releases',this)">▣ Lanzamientos</div>
-<div class="nav" onclick="showPage('charts',this)">↗ Rankings</div>
-<div class="nav" onclick="showPage('community',this)">♡ Comunidad</div>
-<div class="nav" onclick="showPage('career',this)">★ Mi carrera</div>
+ <div class="menu-title">Tu biblioteca</div>
+ <div class="nav active" onclick="showPage('home',this)">⌂ Inicio</div>
+ <div class="nav" onclick="showPage('artists',this)">♬ Artistas</div>
+ <div class="nav" onclick="showPage('releases',this)">▣ Lanzamientos</div>
+ <div class="nav" onclick="showPage('charts',this)">↗ Rankings</div>
+ <div class="nav" onclick="showPage('community',this)">♡ Industria</div>
+ <div class="nav" onclick="showPage('career',this)">★ Mi carrera</div>
 </aside>
-
 <main>
-
 <section id="home">
-
-<h1>¡Bienvenido a tu carrera! 🎧</h1>
-<p class="subtitle">Tu mundo musical comienza aquí.</p>
-
-<div class="welcome">
-<h2>Tu carrera musical</h2>
-<p>Conviértete en una estrella mundial.</p>
-<br>
-<button class="green-btn" onclick="showPage('career')">Comenzar carrera</button>
-</div>
-
-<div class="stats">
-<div class="stat">
-<strong>0</strong>
-<span>Oyentes mensuales</span>
-</div>
-<div class="stat">
-<strong>0</strong>
-<span>Reproducciones</span>
-</div>
-<div class="stat">
-<strong>0</strong>
-<span>Seguidores</span>
-</div>
-</div>
-
-<h2>Explorar música</h2>
-<div class="cards">
-<div class="card" onclick="showPage('artists')">
-<div class="cover">🎤</div>
-<strong>Artistas</strong>
-<span>Descubre artistas.</span>
-</div>
-<div class="card" onclick="showPage('releases')">
-<div class="cover">💿</div>
-<strong>Lanzamientos</strong>
-<span>Publica música.</span>
-</div>
-<div class="card" onclick="showPage('charts')">
-<div class="cover">🏆</div>
-<strong>Rankings</strong>
-<span>Los más escuchados.</span>
-</div>
-<div class="card" onclick="showPage('community')">
-<div class="cover">💬</div>
-<strong>Comunidad</strong>
-<span>Fans y comentarios.</span>
-</div>
-</div>
+ <h1>¡Bienvenido a tu carrera! 🎧</h1><p class="subtitle">Una industria musical que evoluciona contigo. Tú decides cuándo pasa el tiempo.</p>
+ <div class="welcome"><h2 id="homeGreeting">Tu carrera musical</h2><p id="homeIntro">Conviértete en una estrella mundial. Crea música, compite en rankings y descubre nuevos talentos.</p><br><button class="green-btn" onclick="showPage('career')">Crear mi artista</button></div>
+ <div class="stats">
+  <div class="stat"><strong id="homeListeners">0</strong><span>Oyentes mensuales</span></div>
+  <div class="stat"><strong id="homeStreams">0</strong><span>Reproducciones</span></div>
+  <div class="stat"><strong id="homeFans">0</strong><span>Seguidores</span></div>
+ </div>
+ <div class="panel"><div class="row"><div><strong>📅 Calendario de la industria</strong><p class="small" id="dateLabel">Año 1 · Enero · Día 1</p></div><span class="level">Avance manual</span></div><p class="subtitle" style="margin:12px 0">El mundo musical solo avanza cuando tú lo ordenas. Los artistas también publicarán música y cambiarán de popularidad.</p><div class="toolbar"><button class="green-btn" onclick="advance(1)">Avanzar 1 día</button><button class="dark-btn" onclick="advance(7)">Avanzar 7 días</button><button class="dark-btn" onclick="advance(30)">Avanzar 30 días</button></div><p class="notice">Tu partida se guarda automáticamente en este dispositivo.</p></div>
+ <h2>Artistas destacados</h2><div class="cards" id="featuredArtists"></div>
+ <h2>Últimas noticias musicales</h2><div id="homeNews"></div>
 </section>
-
 <section id="artists" class="hidden">
-<h1>Artistas</h1>
-<p class="subtitle">El mundo musical.</p>
-<div class="cards" style="margin-top:22px">
-<div class="card"><div class="cover">🎤</div><strong>Bad Bunny</strong><span>Artista latino</span></div>
-<div class="card"><div class="cover">⭐</div><strong>Taylor Swift</strong><span>Pop</span></div>
-<div class="card"><div class="cover">🌙</div><strong>The Weeknd</strong><span>R&B / Pop</span></div>
-<div class="card"><div class="cover">🔥</div><strong>Drake</strong><span>Hip-Hop</span></div>
-<div class="card"><div class="cover">💚</div><strong>Feid</strong><span>Urbano latino</span></div>
-<div class="card"><div class="cover">👑</div><strong>KAROL G</strong><span>Urbano latino</span></div>
-</div>
+ <h1>Artistas</h1><p class="subtitle">Explora 1,000 artistas. Busca por nombre, género o nivel y observa cómo evolucionan.</p>
+ <div class="toolbar"><input id="artistSearch" placeholder="Buscar artista..." oninput="renderArtists()"><select id="levelFilter" onchange="renderArtists()"><option value="all">Todos los niveles</option><option>Estrella mundial</option><option>Reconocido</option><option>Normal</option><option>Emergente</option></select><select id="genreFilter" onchange="renderArtists()"><option value="all">Todos los géneros</option><option>Pop</option><option>Urbano latino</option><option>Hip-Hop</option><option>R&B</option><option>Rock</option><option>Regional</option><option>Electrónica</option><option>Afrobeats</option><option>Indie</option></select></div>
+ <p class="small" id="artistCount"></p><div class="cards" id="artistGrid" style="margin-top:13px"></div>
 </section>
-
 <section id="releases" class="hidden">
-<h1>Lanzamientos</h1>
-<p class="subtitle">Aquí aparecerá tu música publicada.</p>
-<br>
-<button class="green-btn" onclick="alert('Próximamente: crear canción')">+ Nuevo lanzamiento</button>
+ <h1>Lanzamientos</h1><p class="subtitle">Estrenos de tu carrera y de toda la industria simulada.</p>
+ <div class="panel"><strong>Publica música</strong><p class="subtitle" style="margin:8px 0 12px">Crea un sencillo para tu artista. Los lanzamientos de otros artistas aparecerán conforme avances el calendario.</p><div class="toolbar"><input id="songName" placeholder="Nombre de la canción"><select id="songType"><option>Sencillo</option><option>EP</option><option>Álbum</option></select><button class="green-btn" onclick="releaseSong()">Publicar</button></div></div>
+ <div id="releaseList"></div>
 </section>
-
 <section id="charts" class="hidden">
-<h1>Rankings mundiales</h1>
-<p class="subtitle">Competencia musical simulada.</p>
-<div class="welcome">🏆 Los rankings aparecerán cuando comience la simulación.</div>
+ <h1>Rankings mundiales 🏆</h1><p class="subtitle">Clasificaciones basadas en reproducciones simuladas.</p>
+ <div class="toolbar"><select id="chartType" onchange="renderCharts()"><option value="streams">Canciones más escuchadas</option><option value="listeners">Artistas populares</option></select></div><div id="chartList"></div>
 </section>
-
 <section id="community" class="hidden">
-<h1>Comunidad</h1>
-<p class="subtitle">La voz de los fans.</p>
-<div class="welcome">💬 Aquí aparecerán las opiniones de los fans en cada lanzamiento.</div>
+ <h1>Industria musical</h1><p class="subtitle">Noticias, tendencias y movimientos de los artistas.</p>
+ <div class="panel"><strong>🌍 La industria está viva</strong><p class="subtitle" style="margin-top:8px">Al avanzar el calendario, los artistas pueden lanzar canciones, ganar oyentes, perder popularidad o convertirse en estrellas mundiales.</p></div>
+ <div id="industryNews"></div>
 </section>
-
 <section id="career" class="hidden">
-<h1>Mi carrera</h1>
-<p class="subtitle">Tu camino hacia el éxito.</p>
-<div class="welcome">
-<h2>Tu historia comienza hoy.</h2>
-<p>Próximamente podrás crear tu perfil artístico y publicar tu primer sencillo.</p>
-</div>
+ <h1>Mi carrera</h1><p class="subtitle">Crea tu propio artista y construye una carrera musical.</p>
+ <div id="careerCreate" class="panel"><strong>🎤 Crear mi artista</strong><div class="toolbar"><input id="myArtistName" placeholder="Nombre artístico"><select id="myGenre"><option>Pop</option><option>Urbano latino</option><option>Hip-Hop</option><option>R&B</option><option>Rock</option><option>Regional</option><option>Electrónica</option><option>Afrobeats</option><option>Indie</option></select><button class="green-btn" onclick="createCareer()">Comenzar</button></div></div>
+ <div id="careerProfile" class="hidden"></div>
 </section>
-
 </main>
 </div>
-
-<div class="player">
-<div>
-<div class="player-title">Music Career Simulator</div>
-<div class="player-sub">Tu carrera musical</div>
+<div class="player"><div><div class="player-title">Music Career Simulator</div><div class="player-sub">Tu industria musical</div></div><button class="play" onclick="alert('La reproducción musical llegará en una futura actualización.')">▶</button></div>
+<div class="mobile-nav">
+ <button class="active" data-page="home" onclick="mobilePage('home',this)"><b>⌂</b>Inicio</button>
+ <button data-page="artists" onclick="mobilePage('artists',this)"><b>♬</b>Artistas</button>
+ <button data-page="releases" onclick="mobilePage('releases',this)"><b>▣</b>Música</button>
+ <button data-page="charts" onclick="mobilePage('charts',this)"><b>↗</b>Rankings</button>
+ <button data-page="career" onclick="mobilePage('career',this)"><b>★</b>Mi carrera</button>
 </div>
-<button class="play" onclick="alert('Reproductor próximamente')">▶</button>
-</div>
-
 <script>
-function showPage(id,element){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
-if(element)element.classList.add('active');
+const realArtists=[
+["Taylor Swift","Pop",98],["The Weeknd","R&B",96],["Drake","Hip-Hop",97],["Bad Bunny","Urbano latino",98],["Beyoncé","R&B",97],["Billie Eilish","Pop",94],["Ariana Grande","Pop",96],["Dua Lipa","Pop",94],["Sabrina Carpenter","Pop",91],["Bruno Mars","Pop",96],["Kendrick Lamar","Hip-Hop",95],["Travis Scott","Hip-Hop",93],["Eminem","Hip-Hop",94],["Post Malone","Pop",92],["Rihanna","Pop",95],["Lady Gaga","Pop",94],["Justin Bieber","Pop",93],["Ed Sheeran","Pop",94],["Harry Styles","Pop",93],["Olivia Rodrigo","Pop",92],["Karol G","Urbano latino",94],["Feid","Urbano latino",89],["Rauw Alejandro","Urbano latino",91],["J Balvin","Urbano latino",91],["Anuel AA","Urbano latino",87],["Ozuna","Urbano latino",89],["Daddy Yankee","Urbano latino",92],["Jhayco","Urbano latino",85],["Myke Towers","Urbano latino",89],["Peso Pluma","Regional",91],["Fuerza Regida","Regional",88],["Junior H","Regional",86],["Natanael Cano","Regional",87],["Luis Miguel","Pop",91],["Shakira","Pop",94],["Maluma","Urbano latino",90],["Romeo Santos","Urbano latino",91],["Aventura","Urbano latino",89],["Rosalía","Pop",92],["Quevedo","Urbano latino",87],["Mora","Urbano latino",86],["Eladio Carrión","Hip-Hop",84],["Young Miko","Urbano latino",86],["Bizarrap","Pop",92],["Duki","Hip-Hop",87],["Nicki Nicole","Urbano latino",85],["Lana Del Rey","Pop",91],["Adele","Pop",96],["Coldplay","Rock",95],["Imagine Dragons","Rock",92],["Linkin Park","Rock",93],["Metallica","Rock",94],["Arctic Monkeys","Rock",91],["Gorillaz","Rock",89],["Twenty One Pilots","Rock",89],["David Guetta","Electrónica",92],["Calvin Harris","Electrónica",93],["Tiësto","Electrónica",91],["Martin Garrix","Electrónica",89],["Avicii","Electrónica",94],["SZA","R&B",93],["Frank Ocean","R&B",91],["Tyler, The Creator","Hip-Hop",92],["J. Cole","Hip-Hop",91],["Future","Hip-Hop",91],["21 Savage","Hip-Hop",89],["Lil Baby","Hip-Hop",87],["Doja Cat","Pop",91],["Nicki Minaj","Hip-Hop",93],["Cardi B","Hip-Hop",90],["Miley Cyrus","Pop",92],["Katy Perry","Pop",91],["Alicia Keys","R&B",89],["Chris Brown","R&B",91],["Usher","R&B",90],["A$AP Rocky","Hip-Hop",88],["Playboi Carti","Hip-Hop",90],["Yeat","Hip-Hop",85],["Central Cee","Hip-Hop",88],["Stormzy","Hip-Hop",86],["Burna Boy","Afrobeats",91],["Wizkid","Afrobeats",92],["Tems","Afrobeats",88],["Rema","Afrobeats",90],["Ayra Starr","Afrobeats",87],["Jung Kook","Pop",94],["BTS","Pop",98],["BLACKPINK","Pop",96],["Stray Kids","Pop",91],["NewJeans","Pop",90],["TWICE","Pop",92],["SEVENTEEN","Pop",90],["ENHYPEN","Pop",88],["LISA","Pop",92],["ROSÉ","Pop",90],["SOMBR","Indie",80],["Tate McRae","Pop",89],["Gracie Abrams","Pop",86],["Chappell Roan","Pop",89],["Hozier","Rock",89],["Teddy Swims","R&B",86],["Alex Warren","Pop",84],["Benson Boone","Pop",86],["Shaboozey","Pop",85],["Megan Thee Stallion","Hip-Hop",88],["GloRilla","Hip-Hop",84],["Don Toliver","Hip-Hop",87],["Metro Boomin","Hip-Hop",92],["Lil Uzi Vert","Hip-Hop",88],["Gunna","Hip-Hop",87],["Quavo","Hip-Hop",85],["Offset","Hip-Hop",85],["P!nk","Pop",91],["Sam Smith","Pop",90],["Lewis Capaldi","Pop",88],["Shawn Mendes","Pop",89],["Camila Cabello","Pop",88],["Zara Larsson","Pop",86],["Ava Max","Pop",86],["Anitta","Urbano latino",89],["Nicky Jam","Urbano latino",88],["Yandel","Urbano latino",88],["Wisin","Urbano latino",87],["Don Omar","Urbano latino",91],["C. Tangana","Urbano latino",86],["Manuel Turizo","Urbano latino",87],["Pablo Alborán","Pop",86],["Morat","Pop",87],["Grupo Frontera","Regional",88],["Carin León","Regional",89],["Christian Nodal","Regional",90],["Banda MS","Regional",86],["Eslabón Armado","Regional",85],["The Beatles","Rock",99],["Queen","Rock",98],["Pink Floyd","Rock",96],["The Rolling Stones","Rock",95],["Fleetwood Mac","Rock",94],["Red Hot Chili Peppers","Rock",93],["Foo Fighters","Rock",90],["Muse","Rock",89],["Oasis","Rock",91],["Radiohead","Rock",92]
+];
+const firstNames=["Luna","Alex","Milo","Sofia","Noah","Valeria","Dylan","Zoe","Gael","Mia","Leo","Emma","Thiago","Aitana","Ian","Camila","Enzo","Alma","Adrian","Nina","Kai","Abril","Elian","Vera","Santino","Lia","Dante","Olivia","Mateo","Amara","Nico","Jade","Luca","Ayla","Bruno","Iris","Ezra","Maya","Ciro","Roma"];
+const lastNames=["Nova","Santos","Rivera","Moon","Blaze","Cruz","Sky","Vega","Stone","Sol","Rey","Ocean","Valentine","Del Mar","Knight","Flores","West","Miller","Luz","Montana","Rossi","Blue","Phoenix","Young","Star"];
+const genres=["Pop","Urbano latino","Hip-Hop","R&B","Rock","Regional","Electrónica","Afrobeats","Indie"];
+let artists=[];
+let state={year:1,month:1,day:1,myArtist:null,releases:[],news:[],nextRelease:1};
+function initArtists(){
+ artists=realArtists.map((x,i)=>({id:"real"+i,name:x[0],genre:x[1],popularity:x[2],level:levelFor(x[2]),listeners:Math.round(x[2]*x[2]*180000),fans:Math.round(x[2]*x[2]*28000),streams:Math.round(x[2]*x[2]*15000000),real:true}));
+ for(let i=artists.length;i<1000;i++){
+  let name=firstNames[i%firstNames.length]+" "+lastNames[Math.floor(i/firstNames.length)%lastNames.length];
+  if(artists.some(a=>a.name===name))name+=" "+(Math.floor(i/100)+2);
+  let genre=genres[i%genres.length],pop=5+Math.random()*35;
+  artists.push({id:"new"+i,name,genre,popularity:pop,level:"Emergente",listeners:Math.floor(500+Math.random()*50000),fans:Math.floor(100+Math.random()*5000),streams:Math.floor(Math.random()*500000),real:false});
+ }
 }
+function fmt(n){if(n>=1e9)return (n/1e9).toFixed(1)+" mil M";if(n>=1e6)return (n/1e6).toFixed(1)+" M";if(n>=1e3)return (n/1e3).toFixed(1)+" mil";return Math.floor(n).toLocaleString("es-ES")}
+function save(){localStorage.setItem("mcs_save_v2",JSON.stringify({state,artists:artists.map(a=>({id:a.id,popularity:a.popularity,listeners:a.listeners,fans:a.fans,streams:a.streams,level:a.level}))}));}
+function load(){
+ initArtists();let raw=localStorage.getItem("mcs_save_v2");if(raw){try{let data=JSON.parse(raw);state={...state,...data.state};(data.artists||[]).forEach(saved=>{let a=artists.find(x=>x.id===saved.id);if(a)Object.assign(a,saved)});}catch(e){}}
+}
+function showPage(id,el){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));if(el)el.classList.add("active");document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="artists")renderArtists();if(id==="releases")renderReleases();if(id==="charts")renderCharts();if(id==="community")renderNews();if(id==="career")renderCareer();}
+function mobilePage(id,el){showPage(id);document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.remove("active"));el.classList.add("active");}
+function levelFor(p){return p>=85?"Estrella mundial":p>=60?"Reconocido":p>=30?"Normal":"Emergente";}
+function advance(days){
+ for(let d=0;d<days;d++){
+  state.day++;
+  if(state.day>30){state.day=1;state.month++;if(state.month>12){state.month=1;state.year++;}}
+  artists.forEach(a=>{
+   let growth=(Math.random()-.47)*(a.level==="Emergente"?2.5:1.6);
+   a.popularity=Math.max(1,Math.min(100,a.popularity+growth));
+   a.level=levelFor(a.popularity);
+   let factor=Math.max(.15,a.popularity/50);
+   a.listeners=Math.max(100,Math.round(a.listeners*(.997+Math.random()*.012)*factor**.025));
+   a.streams+=Math.round(a.listeners*(.015+Math.random()*.035));
+   a.fans=Math.max(10,Math.round(a.fans*(.998+Math.random()*.01)+a.listeners*.00008));
+  });
+  if(Math.random()<.13)industryRelease();
+  if(state.myArtist){state.myArtist.listeners=Math.max(0,Math.round(state.myArtist.listeners*(.99+Math.random()*.025)));state.myArtist.streams+=Math.round(state.myArtist.listeners*(.01+Math.random()*.025));state.myArtist.fans+=Math.floor(Math.random()*Math.max(1,state.myArtist.listeners/5000));}
+ }
+ addNews("⏩ El calendario avanzó "+days+" día(s). La industria musical ha seguido evolucionando.");
+ updateUI();save();
+}
+function industryRelease(){
+ let a=artists[Math.floor(Math.random()*artists.length)];
+ let titles=["Noche sin final","Otra dimensión","Sin gravedad","Dime la verdad","Luces de ciudad","Cerca del sol","Modo avión","Después de ti","Energía","Mil razones"];
+ let r={id:state.nextRelease++,artist:a.name,title:titles[Math.floor(Math.random()*titles.length)],type:"Sencillo",date:dateText(),streams:Math.round(a.listeners*(.08+Math.random()*.25))};
+ state.releases.unshift(r);a.streams+=r.streams;addNews("🎵 "+a.name+" publicó «"+r.title+"» y entró en la competencia musical.");
+}
+function releaseSong(){
+ if(!state.myArtist){alert("Primero crea tu artista en Mi carrera.");showPage("career");return;}
+ let title=document.getElementById("songName").value.trim();if(!title){alert("Escribe el nombre de tu canción.");return;}
+ let type=document.getElementById("songType").value;let r={id:state.nextRelease++,artist:state.myArtist.name,title,type,date:dateText(),streams:0,mine:true};
+ state.releases.unshift(r);document.getElementById("songName").value="";addNews("🚀 "+state.myArtist.name+" lanzó "+type.toLowerCase()+" «"+title+"».");
+ updateUI();save();renderReleases();alert("¡Tu lanzamiento ya está publicado en la simulación!");
+}
+function createCareer(){
+ let name=document.getElementById("myArtistName").value.trim();if(!name){alert("Escribe tu nombre artístico.");return;}
+ state.myArtist={name,genre:document.getElementById("myGenre").value,listeners:0,streams:0,fans:0,popularity:5};addNews("🌟 "+name+" comenzó su carrera musical como artista emergente.");updateUI();save();renderCareer();
+}
+function dateText(){return "Año "+state.year+" · Mes "+state.month+" · Día "+state.day;}
+function addNews(t){state.news.unshift({text:t,date:dateText()});state.news=state.news.slice(0,40);}
+function renderArtists(){
+ let q=(document.getElementById("artistSearch").value||"").toLowerCase(),lev=document.getElementById("levelFilter").value,gen=document.getElementById("genreFilter").value;
+ let filtered=artists.filter(a=>(a.name.toLowerCase().includes(q)||a.genre.toLowerCase().includes(q))&&(lev==="all"||a.level===lev)&&(gen==="all"||a.genre===gen));
+ document.getElementById("artistCount").textContent=filtered.length.toLocaleString("es-ES")+" artistas encontrados · 1,000 en total";
+ document.getElementById("artistGrid").innerHTML=filtered.slice(0,160).map(a=>`<div class="card" onclick="artistDetail('${a.id}')"><div class="cover">${a.real?"🎤":"✨"}</div><strong>${escapeHtml(a.name)}</strong><span>${a.genre}</span><div class="artist-meta"><span class="level ${a.level==="Estrella mundial"?"star":a.level==="Emergente"?"emerging":""}">${a.level}</span><span class="small">${Math.round(a.popularity)}/100</span></div><div class="progress"><i style="width:${a.popularity}%"></i></div></div>`).join("")||'<div class="empty">No se encontraron artistas.</div>';
+}
+function artistDetail(id){let a=artists.find(x=>x.id===id);if(!a)return;alert(a.name+"\n"+a.genre+" · "+a.level+"\nPopularidad: "+Math.round(a.popularity)+"/100\nOyentes: "+fmt(a.listeners)+"\nSeguidores: "+fmt(a.fans)+"\nReproducciones: "+fmt(a.streams)+"\n\n"+(a.real?"Artista real; sus cifras en este juego son simuladas.":"Talento ficticio creado para la simulación."));}
+function renderReleases(){
+ let list=state.releases;if(!list.length){document.getElementById("releaseList").innerHTML='<div class="empty">Todavía no hay lanzamientos. Avanza el calendario o publica tu primera canción.</div>';return;}
+ document.getElementById("releaseList").innerHTML=list.slice(0,100).map(r=>`<div class="release-row"><div class="release-icon">💿</div><div><strong>${escapeHtml(r.title)} ${r.mine?"· Tu lanzamiento":""}</strong><span>${escapeHtml(r.artist)} · ${r.type} · ${r.date}</span></div><span class="small">${fmt(r.streams)} streams</span></div>`).join("");
+}
+function renderCharts(){
+ let type=document.getElementById("chartType").value;
+ let arr=type==="listeners"?[...artists].sort((a,b)=>b.listeners-a.listeners).slice(0,50):[...artists].sort((a,b)=>b.streams-a.streams).slice(0,50);
+ document.getElementById("chartList").innerHTML=arr.map((a,i)=>`<div class="rank-row"><div class="rank-number">${i+1}</div><div><strong>${escapeHtml(a.name)}</strong><span>${a.genre} · ${a.level}</span></div><strong>${fmt(type==="listeners"?a.listeners:a.streams)}</strong></div>`).join("");
+}
+function renderNews(){document.getElementById("industryNews").innerHTML=state.news.map(n=>`<div class="panel"><strong>${escapeHtml(n.text)}</strong><p class="small" style="margin-top:8px">${n.date}</p></div>`).join("")||'<div class="empty">Todavía no hay noticias. Avanza el calendario para descubrir qué sucede.</div>';}
+function renderCareer(){
+ let box=document.getElementById("careerProfile");
+ if(!state.myArtist){document.getElementById("careerCreate").classList.remove("hidden");box.classList.add("hidden");return;}
+ document.getElementById("careerCreate").classList.add("hidden");box.classList.remove("hidden");
+ box.innerHTML=`<div class="welcome"><h2>🎤 ${escapeHtml(state.myArtist.name)}</h2><p>${state.myArtist.genre} · Artista emergente</p></div><div class="stats"><div class="stat"><strong>${fmt(state.myArtist.listeners)}</strong><span>Oyentes mensuales</span></div><div class="stat"><strong>${fmt(state.myArtist.streams)}</strong><span>Reproducciones</span></div><div class="stat"><strong>${fmt(state.myArtist.fans)}</strong><span>Seguidores</span></div></div><div class="panel"><strong>Tu próximo paso</strong><p class="subtitle" style="margin:8px 0 14px">Publica música y avanza el calendario para desarrollar tu carrera.</p><button class="green-btn" onclick="showPage('releases')">Ir a lanzamientos</button></div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateUI(){
+ document.getElementById("dateLabel").textContent=dateText();
+ document.getElementById("homeListeners").textContent=fmt(state.myArtist?state.myArtist.listeners:0);
+ document.getElementById("homeStreams").textContent=fmt(state.myArtist?state.myArtist.streams:0);
+ document.getElementById("homeFans").textContent=fmt(state.myArtist?state.myArtist.fans:0);
+ document.getElementById("profileBadge").textContent=state.myArtist?"👤 "+state.myArtist.name:"👤 Mi carrera";
+ document.getElementById("homeGreeting").textContent=state.myArtist?"¡Vamos, "+state.myArtist.name+"!":"Tu carrera musical";
+ document.getElementById("homeIntro").textContent=state.myArtist?"Tu música compite en una industria de 1,000 artistas.":"Conviértete en una estrella mundial. Crea música, compite en rankings y descubre nuevos talentos.";
+ document.getElementById("homeNews").innerHTML=state.news.slice(0,3).map(n=>`<div class="release-row"><div class="release-icon">📰</div><div><strong>${escapeHtml(n.text)}</strong><span>${n.date}</span></div></div>`).join("")||'<div class="empty">Las noticias aparecerán cuando avances el calendario.</div>';
+ document.getElementById("featuredArtists").innerHTML=[...artists].sort((a,b)=>b.popularity-a.popularity).slice(0,4).map(a=>`<div class="card" onclick="showPage('artists');artistDetail('${a.id}')"><div class="cover">${a.real?"🎤":"✨"}</div><strong>${escapeHtml(a.name)}</strong><span>${a.level}</span></div>`).join("");
+ renderCareer();
+}
+load();updateUI();renderArtists();renderReleases();renderCharts();renderNews();
 </script>
-
 </body>
 </html>
