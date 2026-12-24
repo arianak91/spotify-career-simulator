@@ -1,0 +1,225 @@
+/* MUSIC CAREER SIMULATOR
+   Base de datos de 1,000 artistas
+*/
+
+const ARTIST_DATA = [
+  ["Taylor Swift","Pop",98],
+  ["The Weeknd","R&B",96],
+  ["Drake","Hip-Hop",97],
+  ["Bad Bunny","Urbano latino",98],
+  ["Beyoncé","R&B",97],
+  ["Billie Eilish","Pop",94],
+  ["Ariana Grande","Pop",96],
+  ["Dua Lipa","Pop",94],
+  ["Sabrina Carpenter","Pop",91],
+  ["Bruno Mars","Pop",96],
+  ["Kendrick Lamar","Hip-Hop",95],
+  ["Travis Scott","Hip-Hop",93],
+  ["Eminem","Hip-Hop",94],
+  ["Post Malone","Pop",92],
+  ["Rihanna","Pop",95],
+  ["Lady Gaga","Pop",94],
+  ["Justin Bieber","Pop",93],
+  ["Ed Sheeran","Pop",94],
+  ["Harry Styles","Pop",93],
+  ["Olivia Rodrigo","Pop",92],
+  ["Karol G","Urbano latino",94],
+  ["Feid","Urbano latino",89],
+  ["Rauw Alejandro","Urbano latino",91],
+  ["J Balvin","Urbano latino",91],
+  ["Anuel AA","Urbano latino",87],
+  ["Ozuna","Urbano latino",89],
+  ["Daddy Yankee","Urbano latino",92],
+  ["Myke Towers","Urbano latino",89],
+  ["Peso Pluma","Regional",91],
+  ["Fuerza Regida","Regional",88],
+  ["Junior H","Regional",86],
+  ["Natanael Cano","Regional",87],
+  ["Luis Miguel","Pop",91],
+  ["Shakira","Pop",94],
+  ["Maluma","Urbano latino",90],
+  ["Romeo Santos","Urbano latino",91],
+  ["Aventura","Urbano latino",89],
+  ["Rosalía","Pop",92],
+  ["Quevedo","Urbano latino",87],
+  ["Mora","Urbano latino",86],
+  ["Eladio Carrión","Hip-Hop",84],
+  ["Young Miko","Urbano latino",86],
+  ["Bizarrap","Pop",92],
+  ["Duki","Hip-Hop",87],
+  ["Nicki Nicole","Urbano latino",85],
+  ["Lana Del Rey","Pop",91],
+  ["Adele","Pop",96],
+  ["Coldplay","Rock",95],
+  ["Imagine Dragons","Rock",92],
+  ["Linkin Park","Rock",93],
+  ["Metallica","Rock",94],
+  ["Arctic Monkeys","Rock",91],
+  ["David Guetta","Electrónica",92],
+  ["Calvin Harris","Electrónica",93],
+  ["Martin Garrix","Electrónica",89],
+  ["SZA","R&B",93],
+  ["Tyler, The Creator","Hip-Hop",92],
+  ["Future","Hip-Hop",91],
+  ["Nicki Minaj","Hip-Hop",93],
+  ["Doja Cat","Pop",91],
+  ["Miley Cyrus","Pop",92],
+  ["Burna Boy","Afrobeats",91],
+  ["Wizkid","Afrobeats",92],
+  ["Rema","Afrobeats",90],
+  ["Jung Kook","Pop",94],
+  ["BTS","Pop",98],
+  ["BLACKPINK","Pop",96],
+  ["Stray Kids","Pop",91],
+  ["NewJeans","Pop",90],
+  ["TWICE","Pop",92],
+  ["LISA","Pop",92],
+  ["Tate McRae","Pop",89],
+  ["Gracie Abrams","Pop",86],
+  ["Chappell Roan","Pop",89],
+  ["Hozier","Rock",89],
+  ["Teddy Swims","R&B",86],
+  ["Benson Boone","Pop",86],
+  ["Anitta","Urbano latino",89],
+  ["Nicky Jam","Urbano latino",88],
+  ["Yandel","Urbano latino",88],
+  ["Don Omar","Urbano latino",91],
+  ["Grupo Frontera","Regional",88],
+  ["Carin León","Regional",89],
+  ["Christian Nodal","Regional",90],
+  ["The Beatles","Rock",99],
+  ["Queen","Rock",98],
+  ["Pink Floyd","Rock",96],
+  ["The Rolling Stones","Rock",95],
+  ["Fleetwood Mac","Rock",94],
+  ["Red Hot Chili Peppers","Rock",93],
+  ["Foo Fighters","Rock",90],
+  ["Oasis","Rock",91],
+  ["Radiohead","Rock",92]
+];
+
+const ARTIST_FIRST_NAMES = [
+  "Luna","Alex","Milo","Sofia","Noah",
+  "Valeria","Dylan","Zoe","Gael","Mia",
+  "Leo","Emma","Thiago","Aitana","Ian",
+  "Camila","Enzo","Alma","Adrian","Nina",
+  "Kai","Abril","Elian","Vera","Santino",
+  "Lia","Dante","Olivia","Mateo","Amara",
+  "Nico","Jade","Luca","Ayla","Bruno",
+  "Iris","Ezra","Maya","Ciro","Roma"
+];
+
+const ARTIST_LAST_NAMES = [
+  "Nova","Santos","Rivera","Moon","Blaze",
+  "Cruz","Sky","Vega","Stone","Sol",
+  "Rey","Ocean","Valentine","Del Mar","Knight",
+  "Flores","West","Miller","Luz","Montana",
+  "Rossi","Blue","Phoenix","Young","Star"
+];
+
+const ARTIST_GENRES = [
+  "Pop",
+  "Urbano latino",
+  "Hip-Hop",
+  "R&B",
+  "Rock",
+  "Regional",
+  "Electrónica",
+  "Afrobeats",
+  "Indie"
+];
+
+function getArtistLevel(popularity) {
+  if (popularity >= 85) return "Estrella mundial";
+  if (popularity >= 60) return "Reconocido";
+  if (popularity >= 30) return "Normal";
+  return "Emergente";
+}
+
+function initializeArtists() {
+  const artists = [];
+
+  ARTIST_DATA.forEach((data, index) => {
+    const popularity = data[2];
+
+    artists.push({
+      id: "artist_" + index,
+      name: data[0],
+      genre: data[1],
+      popularity,
+      level: getArtistLevel(popularity),
+      listeners: Math.round(popularity * popularity * 180000),
+      fans: Math.round(popularity * popularity * 28000),
+      streams: Math.round(popularity * popularity * 15000000),
+      photo: null,
+      bio: "",
+      releases: [],
+      real: true
+    });
+  });
+
+  const usedNames = new Set(
+    artists.map(artist => artist.name.toLowerCase())
+  );
+
+  let generated = 0;
+  let attempts = 0;
+
+  while (artists.length < 1000 && attempts < 10000) {
+    attempts++;
+
+    const first =
+      ARTIST_FIRST_NAMES[
+        generated % ARTIST_FIRST_NAMES.length
+      ];
+
+    const last =
+      ARTIST_LAST_NAMES[
+        Math.floor(generated / ARTIST_FIRST_NAMES.length) %
+        ARTIST_LAST_NAMES.length
+      ];
+
+    let name = first + " " + last;
+
+    if (usedNames.has(name.toLowerCase())) {
+      name += " " + (Math.floor(generated / 100) + 2);
+    }
+
+    if (usedNames.has(name.toLowerCase())) {
+      generated++;
+      continue;
+    }
+
+    usedNames.add(name.toLowerCase());
+
+    const popularity = 5 + Math.random() * 35;
+
+    artists.push({
+      id: "emerging_" + generated,
+      name,
+      genre:
+        ARTIST_GENRES[
+          generated % ARTIST_GENRES.length
+        ],
+      popularity,
+      level: "Emergente",
+      listeners: Math.floor(
+        500 + Math.random() * 50000
+      ),
+      fans: Math.floor(
+        100 + Math.random() * 5000
+      ),
+      streams: Math.floor(
+        Math.random() * 500000
+      ),
+      photo: null,
+      bio: "Artista emergente de la industria musical.",
+      releases: [],
+      real: false
+    });
+
+    generated++;
+  }
+
+  return artists;
+}
